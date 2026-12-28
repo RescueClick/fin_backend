@@ -1,6 +1,8 @@
 # Production Docker Compose for DhanSource Backend (EC2 13.201.77.24)
 # Runs alongside Slienode (:7001/:7005) and Clinrow (:4100/:3100) on 127.0.0.1:7010
 
+name: dhansource-backend
+
 services:
   api:
     image: ${DHANSOURCE_BACKEND_IMAGE:-ghcr.io/rescueclick/dhansource-backend:latest}
