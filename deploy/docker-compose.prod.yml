@@ -1,0 +1,20 @@
+# Production Docker Compose for DhanSource Backend (EC2 13.201.77.24)
+# Runs alongside Slienode (:7001/:7005) and Clinrow (:4100/:3100) on 127.0.0.1:7010
+
+services:
+  api:
+    image: ${DHANSOURCE_BACKEND_IMAGE:-ghcr.io/rescueclick/dhansource-backend:latest}
+    container_name: dhansource-api
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - ../.env
+    environment:
+      NODE_ENV: production
+      PORT: "7010"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:7010/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
